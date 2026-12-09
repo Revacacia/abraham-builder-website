@@ -59,8 +59,8 @@
   /* ---------- Hero (Reference 1) ---------- */
   .hero{position:relative;min-height:min(94svh,980px);display:flex;flex-direction:column;justify-content:center;overflow:hidden;background:var(--ink);color:#fff;touch-action:pan-y}
   .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;
-    opacity:0;transition:opacity 1.4s ease;pointer-events:none}
-  .hero-img.active{opacity:1;animation:heroZoom 6.5s ease forwards}
+    opacity:0;transition:opacity .8s ease;pointer-events:none}
+  .hero-img.active{opacity:1;animation:heroZoom 3.8s ease forwards}
   @keyframes heroZoom{from{transform:scale(1.07)}to{transform:scale(1.01)}}
   .hero-shade{position:absolute;inset:0;pointer-events:none;background:
     linear-gradient(180deg,rgba(12,13,15,.62) 0%,rgba(12,13,15,.30) 30%,rgba(12,13,15,.34) 55%,rgba(12,13,15,.72) 100%)}
@@ -87,7 +87,7 @@
 
   /* ---------- About (Reference 2) ---------- */
   .about{background:#fff}
-  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(44px,7vw,110px)}
+  .about-grid{max-width:780px}
   .about h2{font-size:clamp(34px,4vw,46px);font-weight:800;letter-spacing:-.02em;margin:0 0 22px}
   .about .lede{font-size:clamp(16px,1.6vw,19px);line-height:1.65;color:#33322f;max-width:34em;margin:0}
   .about .who{margin-top:30px;font-family:var(--serif);font-size:27px;font-weight:500}
@@ -98,10 +98,6 @@
     font-family:var(--serif);font-size:15px;font-weight:600;flex:none}
   .cred p{margin:0;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
   .cred p span{display:block;font-weight:500;letter-spacing:.06em;text-transform:none;color:var(--muted);font-size:13px}
-  .stats{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,64px) clamp(24px,4vw,56px);align-content:start;padding-top:6px}
-  .stat .num{font-size:clamp(52px,6vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1}
-  .stat .lab{margin-top:12px;font-size:15px;line-height:1.5;color:var(--muted);max-width:15em}
-
   /* ---------- Projects slider (Reference 3) ---------- */
   .projects{background:var(--paper);overflow:hidden}
   .proj-head{text-align:center;max-width:820px;margin:0 auto clamp(44px,6vw,72px);position:relative}
@@ -218,7 +214,7 @@
     .tile.t1{grid-row:span 2}
   }
   @media (max-width:860px){
-    .about-grid,.svc-grid{grid-template-columns:1fr}
+    .svc-grid{grid-template-columns:1fr}
     .svc-side{position:static}
     .brand{max-width:calc(100vw - 116px)}
     .brand .b-name{font-size:16px;letter-spacing:.04em}
@@ -284,13 +280,6 @@
       pills:["Apartments","Lekki"] }
   ];
 
-  var STATS = [
-    { num:"6",  lab:"Projects featured in the portfolio" },
-    { num:"6",  lab:"Services offered, from setting out to handover" },
-    { num:"4",  lab:"Core tools used across site and office work" },
-    { num:"10", lab:"Workers in the largest site team supervised" }
-  ];
-
   var SERVICES = [
     { t:"Building Construction", d:"Housing and public buildings taken from setting out to completion, built to the drawings and built to stand." },
     { t:"Foundation & Structural Works", d:"Foundations, columns, beams and slabs — rebar checked against the drawings before every pour." },
@@ -354,22 +343,6 @@
           }
         });
       }
-
-      gsap.utils.toArray(".stat .num[data-count]").forEach(function(el){
-        var end = parseInt(el.getAttribute("data-count"), 10);
-        if (isNaN(end)) return;
-        var obj = { v:0 };
-        window.ScrollTrigger.create({
-          trigger:el, start:"top 90%", once:true,
-          onEnter:function(){
-            var tween = gsap.to(obj, { v:end, duration:1.4, ease:"power2.out",
-              onUpdate:function(){ el.textContent = Math.round(obj.v); },
-              onComplete:function(){ el.textContent = end; } });
-            forceLater(tween);
-            setTimeout(function(){ el.textContent = end; }, 2000);
-          }
-        });
-      });
 
       function refresh(){ window.ScrollTrigger.refresh(); }
       window.addEventListener("load", refresh);
@@ -450,7 +423,7 @@
     }, []);
     useEffect(function(){
       if (paused || reduced) return;
-      var t = setTimeout(function(){ go(slide + 1); }, 5200);
+      var t = setTimeout(function(){ go(slide + 1); }, 3000);
       return function(){ clearTimeout(t); };
     }, [slide, paused, go]);
     useEffect(function(){
@@ -511,22 +484,13 @@
         e("div", { className:"reveal" },
           e("h2", null, "About"),
           e("p", { className:"lede" },
-            "A member of the Nigerian Institute of Building (MNIOB) with hands-on experience in building projects, site supervision, and project coordination. Focused on quality work, timely delivery, and proper management of workers and materials."),
+            "Construction Contractor and a member of the Nigerian Institute of Building (MNIOB) with hands-on experience in building projects, site supervision, and project coordination. Focused on quality work, timely delivery, and proper management of workers and materials."),
           e("div", { className:"who" }, "Bldr. Ogunfuwa Abraham Anuoluwapo",
-            e("small", null, "Lagos, Nigeria")),
+            e("small", null, "Construction Contractor · Lagos, Nigeria")),
           e("div", { className:"creds" },
             e("div", { className:"cred" },
               e("span", { className:"mark", "aria-hidden":"true" }, "MN"),
-              e("p", null, "Member", e("span", null, "Nigerian Institute of Building (MNIOB)"))),
-            e("div", { className:"cred" },
-              e("span", { className:"mark", "aria-hidden":"true" }, "CB"),
-              e("p", null, "Certified Builder", e("span", null, "Building projects, supervised end to end"))))),
-        e("div", { className:"stats" },
-          STATS.map(function(st){
-            return e("div", { className:"stat stagger-item", key:st.lab },
-              e("div", { className:"num", "data-count":st.num }, st.num),
-              e("div", { className:"lab" }, st.lab));
-          }))));
+              e("p", null, "Member", e("span", null, "Nigerian Institute of Building (MNIOB)")))))));
   }
 
   /* Reference 3 — featured carousel, centre card large */
@@ -545,7 +509,7 @@
     var shift = "translateX(calc(-1 * (var(--cardw) / 2 + " + idx + " * (var(--cardw) + var(--cardgap)))))";
     return e("section", { className:"section projects", id:"projects" },
       e("div", { className:"wrap proj-head reveal" },
-        e("span", { className:"kicker" }, "Our Projects"),
+        e("span", { className:"kicker" }, "My Projects"),
         e("h2", null, "Building ", e("span", { className:"gold" }, "Projects"), " That",
           e("br"), e("span", { className:"gold" }, "Stand"), " the Test of Time"),
         e("p", null, "Selected building work across Lagos — housing and public buildings, supervised on site and checked against the drawings from setting out to handover.")),
@@ -597,7 +561,7 @@
       e("div", { className:"wrap" },
         e("div", { className:"mosaic" },
           e("div", { className:"mosaic-intro reveal" },
-            e("h2", null, "Our Portfolio of", e("br"), "Selected Work"),
+            e("h2", null, "My Portfolio of", e("br"), "Selected Work"),
             e("p", null, "Explore the selected projects — housing and public buildings across Lagos, delivered with quality work and timely delivery.")),
           PROJECTS.map(function(pr, i){
             return e("button", { key:pr.title,
