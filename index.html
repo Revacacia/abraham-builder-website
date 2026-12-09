@@ -358,7 +358,6 @@
   var NAV_LINKS = [
     { label:"About", href:"#about" },
     { label:"Projects", href:"#projects" },
-    { label:"Portfolio", href:"#portfolio" },
     { label:"Services", href:"#services" },
     { label:"Contact", href:"#contact", cta:true }
   ];
@@ -378,7 +377,7 @@
             if (en.isIntersecting) setActive("#" + en.target.id);
           });
         }, { rootMargin:"-38% 0px -55% 0px" });
-        ["about","projects","portfolio","services","contact"].forEach(function(id){
+        ["about","projects","services","contact"].forEach(function(id){
           var el = document.getElementById(id);
           if (el) io.observe(el);
         });
@@ -655,8 +654,10 @@
         e(About),
         e(Slider, { idx:idx, setIdx:setIdx, detailOpen: detail !== null,
             onView:function(i){ setIdx(i); setDetail(i); } }),
-        e(Portfolio, { idx:idx, setIdx:setIdx,
-            onView:function(i){ setDetail(i); } }),
+        /* "My Portfolio of Selected Work" hidden for now. To bring it
+           back, render e(Portfolio, { idx:idx, setIdx:setIdx,
+           onView:function(i){ setDetail(i); } }) here and restore the
+           Portfolio nav link. */
         e(Services)),
       e(Footer),
       e(Detail, { idx:detail, onClose:function(){ setDetail(null); }, onNav:navDetail }));
